@@ -37,6 +37,14 @@ function menuItems(nodes: ContentNavigationItem[], seen = new Set<string>()): Si
     return [...(duplicate ? [] : [item]), ...menuItems(node.children ?? [], seen)]
   })
 }
+const inset = computed(() => props.settings.layout === 'inset')
+const glass = computed(() => {
+  const { highlight } = props.settings.sidebar
+  return highlight === 'auto' ? inset.value : highlight === 'glass'
+})
+const activeLink = computed(() =>
+  glass.value ? 'data-akaza-active:bg-foreground/12 data-akaza-active:text-highlighted' : '',
+)
 const items = computed(() => menuItems(props.tree))
 </script>
 <template>
@@ -56,9 +64,15 @@ const items = computed(() => menuItems(props.tree))
     :collapsible="settings.sidebar.collapsible ? 'offcanvas' : false"
     :mobile-size="288"
     :ui="{
-      root: 'h-[calc(100dvh-var(--docs-header-height))]',
+      root: inset
+        ? 'dark h-[calc(100dvh-var(--docs-header-height))]'
+        : 'h-[calc(100dvh-var(--docs-header-height))]',
+      panel: inset ? 'border-0' : '',
+      mobileContent: inset ? 'dark' : '',
       navigation: {
-        list: 'before:bg-sidebar-accent',
+        list: glass ? 'before:bg-foreground/8' : 'before:bg-sidebar-accent',
+        link: activeLink,
+        inlineLink: activeLink,
         itemLeading: '[[data-akaza-active]_&]:text-inherit',
       },
     }"

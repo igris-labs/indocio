@@ -9,7 +9,8 @@ test('page settings override space and site settings without removing sibling de
       file: 'app.config.ts',
       value: {
         content: { width: '48rem' },
-        sidebar: { width: 260 },
+        layout: 'inset',
+        sidebar: { width: 260, highlight: 'glass' },
         toc: { position: 'right' },
         actions: { edit: { url: 'https://github.com/example/docs/edit/main/content/{path}' } },
       },
@@ -17,11 +18,15 @@ test('page settings override space and site settings without removing sibling de
     { file: 'platform/.navigation.yml', value: { content: { width: '46rem' }, toc: { depth: 4 } } },
     {
       file: 'platform/api.md',
-      value: { content: { width: '60rem' }, actions: { copyLink: false } },
+      value: { layout: 'classic', content: { width: '60rem' }, actions: { copyLink: false } },
     },
   )
   assert.deepEqual(value.content, { width: '60rem' })
   assert.deepEqual(value.toc, { enabled: true, position: 'right', depth: 4 })
+  assert.equal(value.layout, 'classic')
+  assert.equal(value.sidebar.highlight, 'glass')
+  assert.equal(defaultDocsConfig.layout, 'classic')
+  assert.equal(defaultDocsConfig.sidebar.highlight, 'auto')
   assert.equal(value.sidebar.width, 260)
   assert.equal(value.actions.copyLink, false)
   assert.ok(value.actions.edit)
@@ -34,6 +39,8 @@ test('invalid layout options identify their source and field', () => {
     { content: { width: '-20rem' } },
     { content: { width: '0rem' } },
     { content: { width: '0.0rem' } },
+    { layout: 'wide' },
+    { sidebar: { highlight: 'bright' } },
     { sidebar: { width: 40 } },
     { toc: { position: 'left' } },
     { toc: { depth: 7 } },

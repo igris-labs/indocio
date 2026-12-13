@@ -9,7 +9,7 @@ import {
   siteSizes,
 } from '../../utils/customizer'
 import type { Customization, ThemeColors, ThemeMode } from '../../utils/customizer'
-import type { DocsSettings } from '../../utils/docs-config'
+import type { DocsConfig, DocsSettings } from '../../utils/docs-config'
 import { docsSettingsSchema } from '../../utils/docs-config'
 import { cn } from '../../utils/ui'
 import { fieldVariants } from '../ui/field'
@@ -523,6 +523,35 @@ const switches = computed(() => [
             />
           </div>
           <div v-else-if="view === 'layout'" class="flex min-w-0 flex-col gap-5">
+            <div class="flex min-w-0 flex-col gap-2 text-[13px] leading-4 font-normal">
+              <label for="customizer-layout">Page layout</label>
+              <UiSelect
+                id="customizer-layout"
+                :model-value="settings.layout"
+                :options="[
+                  { value: 'classic', label: 'Classic' },
+                  { value: 'inset', label: 'Inset' },
+                ]"
+                aria-label="Page layout"
+                @update:model-value="setDocs({ layout: $event as DocsConfig['layout'] })"
+              />
+            </div>
+            <div class="flex min-w-0 flex-col gap-2 text-[13px] leading-4 font-normal">
+              <label for="customizer-highlight">Sidebar highlight</label>
+              <UiSelect
+                id="customizer-highlight"
+                :model-value="settings.sidebar.highlight"
+                :options="[
+                  { value: 'auto', label: 'Follow layout' },
+                  { value: 'accent', label: 'Accent' },
+                  { value: 'glass', label: 'Glass' },
+                ]"
+                aria-label="Sidebar highlight"
+                @update:model-value="
+                  setDocs({ sidebar: { highlight: $event as DocsConfig['sidebar']['highlight'] } })
+                "
+              />
+            </div>
             <div class="flex min-w-0 flex-col gap-2 text-[13px] leading-4 font-normal">
               <label for="customizer-width">Article maximum width</label
               ><UiInput

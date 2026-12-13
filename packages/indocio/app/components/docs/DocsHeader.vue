@@ -3,6 +3,7 @@ import type { DocsConfig } from '../../utils/docs-config'
 import { Button } from '../ui/button'
 defineProps<{
   settings: DocsConfig
+  insetBrand?: boolean
   currentCategory: string
   currentTitle: string
   categoryTo?: string
@@ -12,6 +13,7 @@ const { brand, home } = useIndocio()
 </script>
 <template>
   <div
+    :class="{ 'docs-inset-brand': insetBrand }"
     class="flex h-full w-full items-center gap-2 px-3 text-[13px] max-[380px]:gap-1 max-[380px]:px-1 lg:w-(--docs-header-brand-width) lg:shrink-0 lg:border-r lg:border-border/50"
   >
     <Button
@@ -51,6 +53,7 @@ const { brand, home } = useIndocio()
     <NuxtLink
       :to="home"
       v-if="
+        !insetBrand &&
         !settings.sidebar.collapsible &&
         (!settings.sidebar.enabled || settings.sidebar.width >= 240)
       "
@@ -111,3 +114,21 @@ const { brand, home } = useIndocio()
     <slot name="actions"><DocsHeaderActions :settings="settings" /></slot>
   </div>
 </template>
+
+<style scoped>
+@media (min-width: 1024px) {
+  .docs-inset-brand {
+    --background: var(--color-neutral-950);
+    --primary: var(--color-neutral-100);
+    --foreground: var(--primary);
+    color-scheme: dark;
+    --secondary: var(--color-neutral-800);
+    color: var(--foreground);
+    background: var(--background);
+    border: 0;
+    box-shadow:
+      0 -6px var(--background),
+      0 1px var(--background);
+  }
+}
+</style>

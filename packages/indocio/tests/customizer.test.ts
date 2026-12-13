@@ -20,7 +20,12 @@ test('customizer restores supported preferences and rejects content, invalid col
       font: 'roboto',
       size: 'lg',
     },
-    docs: { content: { width: '48rem' }, toc: { position: 'right' } },
+    docs: {
+      layout: 'inset',
+      sidebar: { highlight: 'accent' },
+      content: { width: '48rem' },
+      toc: { position: 'right' },
+    },
     switcher: 'tabs',
   }
   assert.deepEqual(readCustomization(value), value)

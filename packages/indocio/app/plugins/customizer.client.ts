@@ -4,7 +4,7 @@ import uiConfig from '../components/ui/ui.config'
 import type { PrimitiveSize } from '../components/ui/ui.types'
 import { customizationCss, customizationStorageKey, readCustomization } from '../utils/customizer'
 
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(() => {
   const { preferences, enabled } = useCustomizer()
   let originalSize: PrimitiveSize | null | undefined
   let sizeApplied = false
@@ -27,7 +27,8 @@ export default defineNuxtPlugin((nuxtApp) => {
         ? [{ key: 'indocio-customizer', textContent: customizationCss(preferences.value) }]
         : [],
   }))
-  nuxtApp.hook('app:mounted', () => {
+  // Wait for async docs pages to hydrate before applying browser-only settings.
+  onNuxtReady(() => {
     if (!enabled.value) return
     try {
       preferences.value = readCustomization(
