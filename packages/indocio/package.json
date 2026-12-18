@@ -1,6 +1,6 @@
 {
   "name": "@igrislabs/indocio",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "A Nuxt Content documentation layer built with IPEX and Akaza UI.",
   "keywords": [
     "akaza-ui",
